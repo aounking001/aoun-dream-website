@@ -2,922 +2,952 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Dream Website</title>
 
-    <title>Aoun Website</title>
-
-    
 <style>
-.hero h1 {
-    color: gold !important;
-    font-size: 45px;
-    text-align: center;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes goldGlow {
+    0%, 100% {
+        text-shadow: 0 0 5px gold;
+    }
+    50% {
+        text-shadow: 0 0 25px gold, 0 0 40px orange;
+    }
+}
+
+@keyframes goldBackground {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
 }
 }
-}
-
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-              scroll-behavior: smooth;
-               
-
-            font-family: Arial, sans-serif;
-            background: #0f172a;
-            color: white;
-        }
-
-        /* Navigation Bar */
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 8%;
-            background: #1e293b;
-        }
-
-        .logo {
-            font-size: 28px;
-            font-weight: bold;
-            color: Gold;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 30px;
-        }
-
-        nav ul a {
-            color: white;
-            text-decoration: none;
-            transition: 0.3s;
-        }
-
-        nav ul a:hover {
-            color: #38bdf8;
-        }
-
-        /* Hero Section */
-
-        .hero {
-            min-height: 85vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 30px;
-        }
-
-        .hero h1 {
-            font-size: 55px;
-            margin-bottom: 20px;
-        }
-.hero p {
+body {
+    font-family: Arial, sans-serif;
+    background: #080808;
     color: white;
-    font-size: 18px;
-    text-align: center;
-    line-height: 1.8;
-    margin-bottom: 25px;
-}
-.hero-btn {
-    display: inline-block;
-    background-color: gold;
-    color: black;
-    padding: 12px 30px;
-    border-radius: 25px;
-    text-decoration: none;
-    font-weight: bold;
-    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4); 
-}
-.hero-btn:hover {
-    background-color: white;
-    color: black;
-    transform: scale(1.05);
-    transition: 0.3s;
-}
-        .hero h1 span {
-            color: #38bdf8;
-        }
-
-        .hero p {
-            font-size: 18px;
-            color: #cbd5e1;
-            max-width: 600px;
-            line-height: 1.7;
-        }
-
-        .hero button {
-            margin-top: 30px;
-            padding: 15px 35px;
-            background: #0284c7;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 17px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .hero button:hover {
-            background: #ffd700;
-            transform: scale(1.08);
-            box-shadow: 0 0 15px gold;
-        }
-
-        /* Footer */
-
-        footer {
-            text-align: center;
-            padding: 20px;
-            background: #1e293b;
-            color: #cbd5e1;
-        }
-
-        /* Mobile Responsive */
-
-        @media (max-width: 600px) {
-            nav {
-                flex-direction: column;
-                gap: 20px;
-                align-items: center;
-            }
-
-            nav ul {
-                gap: 15px;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-
-            .hero h1 {
-                font-size: 36px;
-            }
-
-            .hero p {
-                font-size: 16px;
-            }
-        }
-
-    
-
-/* Services Section */
-
-.services {
-    padding: 60px 20px;
-    text-align: center;
 }
 
-.services h2 {
+header {
+    background: #080808;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.15);
+    border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.logo {
     color: gold;
-    font-size: 35px;
+    font-size: 28px;
+    font-weight: bold;
+    animation: goldGlow 2s infinite;
+    letter-spacing: 3px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    color: gold;
+    text-shadow: 0 0 15px gold;
+    transform: translateY(-3px);
+}
+
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    animation: fadeIn 1.5s ease-in-out;
+    padding: 30px;
+    background: linear-gradient(
+    135deg,
+    #080808,
+    #292000,
+    #111,
+    #4a3800
+);
+background-size: 300% 300%;
+animation: goldBackground 8s ease infinite;
+}
+
+.hero h1 {
+    color: gold;
+    text-shadow: 0 0 15px gold, 0 0 30px goldenrod;
+    font-size: 45px;
+    margin-bottom: 20px;
+    animation: goldGlow 2s infinite;
+    letter-spacing: 2px;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #ddd;
     margin-bottom: 30px;
 }
 
-.service-container {
+.btn {
+    background: gold;
+    color: black;
+    padding: 14px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.4s ease;
+    box-shadow: 0 0 10px gold;
+}
+.btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 25px gold;
+    background: #fff;
+    color: black;
+}
+.btn:hover {
+    transform: translateY(-5px) scale(1.08);
+    box-shadow: 0 0 25px gold;
+    background: gold;
+    color: black;
+}
+
+section {
+    padding: 75px 10%;
+    text-align: center;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+h2 {
+    color: gold;
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+section p {
+    color: #ccc;
+    line-height: 1.8;
+}
+
+.services {
     display: flex;
     justify-content: center;
     gap: 20px;
     flex-wrap: wrap;
 }
 
-.service-card {
-    background: #1e293b;
-    color: white;
+.card {
+    background: #181818;
+    border: 1px solid #8d7200;
     padding: 30px;
-    width: 220px;
     border-radius: 15px;
-    transition: 0.3s;
-}
-
-.service-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 5px 20px gold;
-}
-
-
-/* Contact Section */
-
-.contact {
-    padding: 60px 20px;
-    text-align: center;
-    background: #222;
-    border-radius: 20px;
-    margin: 30px auto;
-    max-width: 900px;
-    box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
-}
-
-.contact h2 {
-    color: gold;
-    font-size: 35px;
-    margin-bottom: 10px;
-}
-
-.contact p {
-    margin-bottom: 25px;
-}
-
-.contact form {
-    max-width: 450px;
-    margin: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.contact input,
-.contact textarea {
-    padding: 15px;
-    border: 2px solid gold;
-    border-radius: 10px;
-    font-size: 16px;
-}
-
-.contact textarea {
-    height: 120px;
-}
-
-.contact button {
-    background: gold;
-    color: black;
-    padding: 15px;
-    border: none;
-    border-radius: 10px;
-    font-size: 17px;
+    width: 250px;
+    margin: 10px;
+    transition: all 0.4s ease;
+    transform-style: preserve-3d;
     cursor: pointer;
-    transition: 0.3s;
+}
+.card:hover {
+    transform: translateY(-15px) scale(1.05);
+    box-shadow: 0 0 25px gold;
+    border-color: gold;
 }
 
-.contact button:hover {
-    background: orange;
-    transform: scale(1.05);
-}
-
-
-/* Social Media Section */
-
-.social {
-    padding: 60px 20px;
-    text-align: center;
-}
-
-.social h2 {
+.card h3 {
     color: gold;
-    font-size: 35px;
     margin-bottom: 15px;
 }
 
-.social p {
-    margin-bottom: 30px;
+.youtube {
+    display: inline-block;
+    margin-top: 25px;
 }
 
+form {
+    max-width: 500px;
+    margin: auto;
+    background: #151515;
+    padding: 30px;
+    border: 1px solid gold;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.15);
+}
+
+input, textarea {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    background: #181818;
+    color: white;
+    border: 1px solid gold;
+    border-radius: 8px;
+}
+input:focus, textarea:focus {
+    outline: none;
+    border-color: white;
+    box-shadow: 0 0 15px gold;
+    transition: 0.3s;
+}
+
+button {
+    background: gold;
+    color: black;
+    padding: 14px 35px;
+    border: none;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    
+}
+
+
+footer {
+    background: #111;
+    padding: 25px;
+    text-align: center;
+    color: gold;
+    border-top: 1px solid rgba(255, 215, 0, 0.3);
+}
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    nav a {
+    display: inline-block;
+    margin: 8px;
+    padding: 10px 18px;
+    color: gold;
+    text-decoration: none;
+    border: 1px solid gold;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: gold;
+    color: black;
+    box-shadow: 0 0 15px gold;
+    transform: scale(1.05);
+}
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .services {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    section {
+        padding: 50px 6%;
+    }
+}
 .social-links {
     display: flex;
     justify-content: center;
-    gap: 15px;
+    align-items: center;
+    gap: 20px;
     flex-wrap: wrap;
+    margin-top: 25px;
 }
 
 .social-links a {
-    background: #1e293b;
     color: gold;
-    padding: 15px 25px;
-    border: 2px solid gold;
-    border-radius: 10px;
+    border: 1px solid gold;
+    padding: 12px 25px;
+    border-radius: 25px;
     text-decoration: none;
-    transition: 0.3s;
+    transition: 0.4s;
+    font-weight: bold;
 }
 
 .social-links a:hover {
     background: gold;
     color: black;
+    box-shadow: 0 0 20px gold;
     transform: translateY(-5px);
 }
-.social-section {
-    text-align: center;
-    padding: 40px 20px;
-    animation: fadeIn 1.5s ease-in-out;
-    background: #111;
-    color: white;
-    border-radius: 20px;
-    margin: 30px auto;
-    max-width: 1000px;
-}
-
-.social-section h2 {
-    color: gold;
-    font-size: 30px;
-    margin-bottom: 20px;
-}
-
-.social-section a {
-    display: inline-block;
-    color: gold;
-    text-decoration: none;
-    border: 2px solid gold;
-    padding: 12px 22px;
-    margin: 8px;
-    border-radius: 25px;
-    transition: 0.3s;
-    font-weight: bold;
-    box-shadow: 0 0 8px rgba(255, 215, 0, 0.2);
-}
-
-.social-section a:hover {
-    background: gold;
-    color: black;
-    transform: scale(1.08);
-    box-shadow: 0 0 15px gold;
-}
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
 .back-to-top {
-    position: fixed;
-    bottom: 25px;
-    right: 25px;
+    display: inline-block;
     background: gold;
     color: black;
-    padding: 14px 20px;
+    padding: 12px 25px;
     border-radius: 30px;
     text-decoration: none;
     font-weight: bold;
-    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.4);
+    margin: 20px;
     transition: 0.3s;
-    z-index: 999;
-    opacity: 0.9;
 }
 
 .back-to-top:hover {
     background: white;
+    box-shadow: 0 0 20px gold;
+    transform: translateY(-5px);
+}
+.typing {
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 3px solid gold;
+    width: 0;
+    max-width: 100%;
+    margin: 0 auto 30px;
+    animation: typing 5s steps(38) forwards,
+               blink 0.7s infinite;
+}
+
+@keyframes typing {
+    from {
+        width: 0;
+    }
+    to {
+        width: 38ch;
+    }
+}
+
+@keyframes blink {
+    50% {
+        border-color: transparent;
+    }
+}
+.whatsapp-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #080808;
+    color: gold;
+    padding: 14px 20px;
+    border: 2px solid gold;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 30px;
+    display: inline-block;
+    text-decoration: none;
+    box-shadow: 0 0 15px gold;
+    z-index: 999;
+    transition: 0.3s;
+}
+.whatsapp-btn:link,
+.whatsapp-btn:visited,
+.whatsapp-btn:active {
+    color: gold;
+    text-decoration: none;
+    background: #080808;
+}
+
+.whatsapp-btn:hover {
     transform: scale(1.1);
 }
-html {
-    scroll-behavior: smooth;
-}
-
-.contact-section {
-    background: #111;
-    color: white;
-    padding: 40px 20px;
-    text-align: center;
-    max-width: 600px;
-    margin: 40px auto;
-    border-radius: 15px;
-    box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
-}
-
-.contact-section h2 {
-    color: gold;
-    font-size: 30px;
-    margin-bottom: 25px;
-}
-
-.contact-section input,
-.contact-section textarea {
-    width: 90%;
-    padding: 12px;
-    margin: 10px 0;
-    border: 2px solid gold;
-    border-radius: 8px;
-    background: #222;
-    color: white;
-    font-size: 16px;
-    outline: none;
-    transition: 0.3s;
-}
-
-.contact-section button {
-    background: gold;
-    color: black;
-    padding: 12px 30px;
-    border: none;
-    border-radius: 25px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-    display: inline-block;
-    margin-top: 15px;
-}
-
-.contact-section button:hover {
-    background: white;
-    transform: scale(1.05);
-    box-shadow: 0 0 15px gold; 
-}
-.contact-section input:focus,
-.contact-section textarea:focus {
-    outline: none;
-    border-color: gold;
-    box-shadow: 0 0 12px gold;
-}
-.hero-section {
-    min-height: 400px;
-    background: linear-gradient(135deg, #111, #333);
-    color: white;
+#loader {
+    position: fixed;
+    inset: 0;
+    background: #080808;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    text-align: center;
-    padding: 40px 20px;
+    z-index: 9999;
+    animation: hideLoader 1s ease 2s forwards;
 }
 
-.hero-section h1 {
+.loader-logo {
     color: gold;
-    font-size: 38px;
-    margin-bottom: 15px;
+    font-size: 50px;
+    font-weight: bold;
+    animation: goldGlow 1s infinite;
 }
 
-.hero-section p {
-    font-size: 18px;
-    max-width: 600px;
-    line-height: 1.7;
+#loader p {
+    color: gold;
+    margin-top: 20px;
 }
 
-.hero-section a {
-    display: inline-block;
+@keyframes hideLoader {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+.gallery {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.gallery-item {
+    width: 280px;
+    height: 200px;
+    overflow: hidden;
+    border: 2px solid gold;
+    border-radius: 15px;
+    transition: 0.4s;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.gallery-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 25px gold;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.15);
+}
+#themeToggle {
     background: gold;
     color: black;
-    padding: 13px 28px;
-    margin-top: 20px;
+    padding: 10px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+body.light-mode {
+    background: #f5f5f5;
+    color: #111;
+}
+
+body.light-mode header,
+body.light-mode footer,
+body.light-mode .card {
+    background: #ddd;
+    color: #111;
+}
+#digitalClock {
+    color: gold;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 20px;
+    text-shadow: 0 0 15px gold;
+    letter-spacing: 3px;
+}
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+
+.popup-content {
+    background: #181818;
+    border: 2px solid gold;
+    padding: 35px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 90%;
+    box-shadow: 0 0 30px gold;
+}
+
+.popup-content h2 {
+    color: gold;
+    margin-bottom: 20px;
+}
+
+.popup-content p {
+    margin-bottom: 20px;
+}
+
+    #topButton {
+    display: none;
+    position: fixed;
+    bottom: 85px;
+    right: 20px;
+    background: #080808;
+    color: gold;
+    border: 2px solid gold;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 25px;
+    cursor: pointer;
+    box-shadow: 0 0 15px gold;
+    z-index: 999;
+    transition: 0.3s;
+}
+
+#topButton:hover {
+    transform: scale(1.15);
+}
+.counter {
+    font-size: 40px;
+    color: gold;
+    text-shadow: 0 0 15px gold;
+}
+#about {
+    background: #080808;
+    color: white;
+    padding: 80px 20px;
+    text-align: center;
+    border-bottom: 1px solid gold;
+}
+
+#about h2 {
+    color: gold;
+    font-size: 38px;
+    text-shadow: 0 0 15px gold;
+    margin-bottom: 25px;
+}
+
+#about p {
+    color: #ffffff;
+    font-size: 18px;
+    line-height: 1.9;
+    max-width: 750px;
+    margin: auto;
+}
+#gallery {
+    background: #080808;
+    color: white;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+#gallery h2 {
+    color: gold;
+    font-size: 38px;
+    text-shadow: 0 0 15px gold;
+    margin-bottom: 20px;
+}
+
+#gallery p {
+    color: white;
+    font-size: 18px;
+    margin-bottom: 35px;
+}
+
+.gallery-item {
+    border: 2px solid gold;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.3);
+}
+#stats {
+    background: #080808;
+    color: white;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+#stats h2 {
+    color: gold;
+    font-size: 38px;
+    text-shadow: 0 0 15px gold;
+    margin-bottom: 35px;
+}
+
+#stats .card {
+    background: #111111;
+    border: 2px solid gold;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+    transition: 0.3s;
+}
+
+#stats .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 25px gold;
+}
+
+#stats .card p {
+    color: white;
+}
+#services {
+    background: #080808;
+    color: white;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+#services h2 {
+    color: gold;
+    font-size: 38px;
+    text-shadow: 0 0 15px gold;
+    margin-bottom: 35px;
+}
+
+#services .card {
+    background: #111111;
+    color: white;
+    border: 2px solid gold;
+    border-radius: 15px;
+    padding: 30px;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+}
+
+#services .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 25px gold;
+}
+
+#services .card h3 {
+    color: gold;
+}
+
+#services .card p {
+    color: white;
+}
+#contact {
+    background: #080808;
+    color: white;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+#contact h2 {
+    color: gold;
+    font-size: 38px;
+    text-shadow: 0 0 15px gold;
+    margin-bottom: 35px;
+}
+
+#contact form {
+    max-width: 600px;
+    margin: auto;
+}
+
+#contact input,
+#contact textarea {
+    width: 100%;
+    padding: 15px;
+    margin: 12px 0;
+    background: #111111;
+    color: white;
+    border: 1px solid gold;
+    border-radius: 10px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+#contact input::placeholder,
+#contact textarea::placeholder {
+    color: #cccccc;
+}
+
+#contact button {
+    background: gold;
+    color: black;
+    padding: 14px 35px;
+    border: 2px solid gold;
     border-radius: 30px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#contact button:hover {
+    background: black;
+    color: gold;
+    box-shadow: 0 0 20px gold;
+}
+#social {
+    background: #080808;
+    color: white;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+#social h2 {
+    color: gold;
+    font-size: 38px;
+    text-shadow: 0 0 15px gold;
+    margin-bottom: 20px;
+}
+
+#social p {
+    color: white;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+#social .social-links a {
+    display: inline-block;
+    background: #111111;
+    color: gold;
+    border: 2px solid gold;
+    padding: 12px 25px;
+    margin: 10px;
+    border-radius: 25px;
     text-decoration: none;
     font-weight: bold;
     transition: 0.3s;
 }
 
-.hero-section a:hover {
-    background: white;
-    transform: scale(1.08);
-}
-@media (max-width: 600px) {
-
-    .hero-section {
-        padding: 30px 15px;
-        min-height: 350px;
-    }
-
-    .hero-section h1 {
-        font-size: 27px;
-    }
-
-    .hero-section p {
-        font-size: 16px;
-    }
-
-    .hero-section a {
-        padding: 12px 22px;
-    }
-
-}
-.about {
-    background-color: #1a1a1a;
-    color: white;
-    padding: 60px 20px;
-    text-align: center;
-    border-top: 2px solid gold;
-    border-bottom: 2px solid gold; 
-}
-
-.about h2 {
-    color: gold;
-    font-size: 35px;
-    margin-bottom: 20px;
-}
-
-.about p {
-    font-size: 18px;
-    line-height: 1.8;
-}
-.skills {
-    background-color: #222;
-    color: white;
-    padding: 60px 20px;
-    text-align: center;
-}
-
-.skills h2 {
-    color: gold;
-    font-size: 35px;
-    margin-bottom: 30px;
-}
-
-.skill-box {
-    background-color: #333;
-    padding: 25px;
-    margin: 15px auto;
-    max-width: 400px;
-    border-radius: 15px;
-    border: 1px solid gold;
-}
-
-.skill-box h3 {
-    color: gold;
-    margin-bottom: 10px;
-}
-.contact {
-    background-color: #1a1a1a;
-    color: white;
-    padding: 60px 20px;
-    text-align: center;
-}
-
-.contact h2 {
-    color: gold;
-    font-size: 35px;
-    margin-bottom: 20px;
-}
-
-.contact p {
-    font-size: 18px;
-    margin-bottom: 25px;
-}
-
-.contact-btn {
-    display: inline-block;
-    background-color: gold;
+#social .social-links a:hover {
+    background: gold;
     color: black;
-    padding: 12px 30px;
-    border-radius: 25px;
-    text-decoration: none;
-    font-weight: bold;
-    display: inline-block;
-    margin-top: 15px;
+    box-shadow: 0 0 20px gold;
+    transform: translateY(-5px);
 }
-.footer {
-    background-color: #111;
-    color: white;
+footer {
+    background: #000000;
+    color: gold;
     text-align: center;
-    padding: 30px 20px;
+    padding: 25px 15px;
     border-top: 2px solid gold;
-    margin-top: 30px;
+    font-size: 16px;
+    letter-spacing: 1px;
     box-shadow: 0 -5px 20px rgba(255, 215, 0, 0.15);
 }
-
-.footer h3 {
-    color: gold;
-    font-size: 25px;
-    margin-bottom: 10px;
-}
-
-.footer p {
-    font-size: 15px;
-    margin: 8px 0;
-}
-.skills-section {
-    padding: 60px 20px;
-    text-align: center;
-    background-color: #f5f5f5;
-}
-
-.skills-section h2 {
-    font-size: 35px;
-    color: #222;
-    margin-bottom: 30px;
-}
-
-.skill {
-    display: inline-block;
-    background-color: white;
-    padding: 25px;
-    margin: 15px;
-    width: 220px;
-    border-radius: 15px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-}
-
-.skill h3 {
-    color: goldenrod;
-    font-size: 23px;
-}
-
-.skill p {
-    color: #555;
-}
-.about {
-    padding: 60px 20px;
-    text-align: center;
-    background-color: #ffffff;
-}
-
-.about h2 {
-    font-size: 35px;
-    color: goldenrod;
-    margin-bottom: 20px;
-}
-
-.about p {
-    font-size: 18px;
-    color: #444;
-    line-height: 1.8;
-    max-width: 700px;
-    margin: auto;
-}
-.services-container {
-    display: flex;
-    justify-content: center;
-    gap: 25px;
-    flex-wrap: wrap;
-    padding: 30px 15px;
-}
-
-.service-card {
-    background-color: white;
-    width: 250px;
-    padding: 25px;
-    border-radius: 15px;
-    text-align: center;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-}
-
-.service-card h3 {
-    color: goldenrod;
-    font-size: 22px;
-}
-
-.service-card p {
-    color: #555;
-    line-height: 1.6;
-}
-input::placeholder,
-textarea::placeholder {
-    color: #d4af37;
-    opacity: 1;
-}
-.projects {
-    background-color: #111;
-    color: white;
-    text-align: center;
-    padding: 60px 20px;
-}
-
-.projects h2 {
-    color: gold;
-    font-size: 35px;
-    margin-bottom: 15px;
-}
-
-.project-card {
-    background-color: #1c1c1c;
-    border: 2px solid gold;
-    border-radius: 15px;
-    padding: 30px;
-    max-width: 500px;
-    margin: 30px auto;
-    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
-}
-
-.project-card h3 {
-    color: gold;
-}
-
-.project-card a {
-    display: inline-block;
-    background-color: gold;
-    color: black;
-    padding: 12px 25px;
-    border-radius: 25px;
-    text-decoration: none;
-    font-weight: bold;
+html {
+    scroll-behavior: smooth;
 }
 </style>
 </head>
 
 <body>
-<div id="top"></div>
+<div id="loader">
+    <div class="loader-logo">AOUN</div>
+    <p>Welcome To My Dream Website</p>
+</div>
+
+<header>
+    <div class="logo">AOUN</div>
+    <button id="themeToggle" onclick="toggleTheme()">☀️ Change Theme</button>
     <nav>
-
-        <div class="logo">AOUN</div>
-
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">My Skills</a></li>
-            <li><a href="#projects">My Projects</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
     </nav>
-    <section id="skills" class="skills-section">
+</header>
 
-    <h2>My Skills</h2>
+<div class="hero" id="home">
+<div id="digitalClock">00:00:00</div>
+    <h1>Welcome To My Dream Website</h1>
+    <p class="typing">Dream Big, Work Hard and Make It Happen!</p>
+    <a href="#about" class="btn">Explore More</a>
+</div>
 
-    <div class="skill">
-        <h3>HTML</h3>
-        <p>Website Structure</p>
-    </div>
-
-    <div class="skill">
-        <h3>CSS</h3>
-        <p>Website Designing</p>
-    </div>
-
-    <div class="skill">
-        <h3>Web Development</h3>
-        <p>Creating Modern Websites</p>
-    </div>
-
-</section>
-
-    <section class="hero" id="home">
-
-        <h1>Welcome To My Dream Website</h1>
-
-        <p>
-            We are building a modern and professional website
-            with amazing design and powerful features.
-        </p>
-             
-             <div style="text-align: center;">
-             <a href="#about" class="hero-btn">Explore More</a>
-             </div>
-      
-        
-        <button onclick="alert('Welcome to Aoun Website!')">
-            Explore Now
-        </button>
-
-    </section>
-<section class="skills" id="skills">
-    <h2>My Skills</h2>
-
-    <div class="skill-box">
-        <h3>HTML</h3>
-        <p>Learning Website Structure</p>
-    </div>
-
-    <div class="skill-box">
-        <h3>CSS</h3>
-        <p>Learning Website Design</p>
-    </div>
-
-    <div class="skill-box">
-        <h3>Web Development</h3>
-        <p>Building Modern Websites</p>
-    </div>
-</section>
-
-
-
-    
-</section>
-<section class="about" id="about">
+<section id="about">
     <h2>About Me</h2>
     <p>
-    Welcome to my dream website!
-    My name is Aoun.
-    I am learning Web Development.
-    My goal is to create modern and professional websites.
+    My name is Aoun. I am a passionate Web Developer
+    who loves creating modern, creative and professional
+    websites. I am always learning new skills and
+    working hard to turn my dreams into reality.
 </p>
-    <p>Welcome to my dream website. I am learning web development and building something amazing.</p>
+</section>
+<section id="gallery">
+    <h2>My Photo Gallery</h2>
+    <p>Welcome to my creative world!</p>
+
+    <div class="gallery">
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" alt="Nature">
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455" alt="Night Sky">
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e" alt="Mountain">
+        </div>
+    </div>
 </section>
 
- 
-<section class="services" id="services">
+<section id="stats">
+    <h2>My Website Statistics</h2>
 
-    <h2>Our Services</h2>
-    <div class="services-container">
+    <div class="services">
+        <div class="card">
+            <h3 class="counter" data-target="10">0</h3>
+            <p>Creative Ideas</p>
+        </div>
 
-    <div class="service-card">
-        <h3>🌐 Website Development</h3>
-        <p>I create modern and responsive websites.</p>
+        <div class="card">
+            <h3 class="counter" data-target="20">0</h3>
+            <p>Digital Projects</p>
+        </div>
+
+        <div class="card">
+            <h3 class="counter" data-target="100">0</h3>
+            <p>Dreams & Goals</p>
+        </div>
     </div>
+</section>
 
-    <div class="service-card">
-        <h3>🎨 Web Designing</h3>
-        <p>I design beautiful and professional websites.</p>
-    </div>
-
-    <div class="service-card">
-        <h3>💻 HTML & CSS</h3>
-        <p>I build websites using HTML and CSS.</p>
-    </div>
-
-</div>
-
-    <div class="service-container">
-
-        <div class="service-card">
+<section id="services">
+    <h2>My Services</h2>
+    <div class="services">
+        <div class="card">
             <h3>Web Design</h3>
-            <p>We create modern websites.</p>
+            <p>Creative and modern website designs.</p>
         </div>
-
-        <div class="service-card">
-            <h3>Graphic Design</h3>
-            <p>We create beautiful designs.</p>
+        <div class="card">
+            <h3>Web Development</h3>
+            <p>Professional and responsive websites.</p>
         </div>
-
-        <div class="service-card">
-            <h3>App Design</h3>
-            <p>We design mobile applications.</p>
+        <div class="card">
+            <h3>Digital Creativity</h3>
+            <p>New ideas and creative digital projects.</p>
         </div>
-
     </div>
-
 </section>
-   
 
 
-
-
-
-
-<section class="social-section">
-
+    
+<section id="social">
     <h2>Connect With Me</h2>
+    <p>Follow me on social media and stay connected!</p>
 
-    <a href="https://youtube.com/@aounali-vloggs" target="_blank">
-        YouTube Channel
-    </a>
+    <div class="social-links">
+        <a href="https://youtube.com/@aounali-vloggs" target="_blank">YouTube</a>
 
-    
+        <a href="https://www.instagram.com/" target="_blank">Instagram</a>
 
-</section>
-<a href="#top" class="back-to-top">
-    ↑ Back To Top
-</a>
-<section class="projects" id="projects">
-
-    <h2>My Projects</h2>
-
-    <p>Here are some of my latest projects.</p>
-
-    <div class="project-card">
-
-        <h3>Aoun's Dream Website</h3>
-
-        <p>My first personal website, created using HTML and CSS.</p>
-
-        <a href="https://aounking001.github.io/aoun-dream-website/" target="_blank">
-            View Project
-        </a>
-
+        <a href="https://www.facebook.com/" target="_blank">Facebook</a>
     </div>
-
 </section>
-<section class="contact-section" id="contact">
 
+
+<section id="contact">
     <h2>Contact Me</h2>
-
-    <form>
-
-        <input type="text" placeholder="Your Name" required>
-
-        <input type="email" placeholder="Your Email" required>
-
-        <textarea rows="5" placeholder="Your Message" required></textarea>
-
+    <form action="mailto:samultan88@gmail.com" method="post" enctype="text/plain">
+        <input type="text" name="Name" placeholder="Your Name" required>
+        <input type="email" name="Email" placeholder="Your Email" required>
+        <textarea name="Message" rows="5" placeholder="Your Message" required></textarea>
         <button type="submit">Send Message</button>
-
     </form>
-
-</section>
-<section class="hero-section">
-<div class="hero-content">
-<h1>Welcome To My Dream Website</h1>
-<p>Welcome to my website. Thanks for visiting!</p>
-</div>
 </section>
 
-    
-<h1>Welcome To My Dream Website</h1>
+<a href="#home" class="back-to-top">↑ Back To Top</a>
 
-<p>
-    I am Aoun Abbas. Welcome to my personal website.
-    Explore my projects, discover my skills
-    and connect with me.
-</p>
+<a href="https://wa.me/923317421555"
+   class="whatsapp-btn"
+   target="_blank">
+   WhatsApp Us
+</a>
 
-<div class="hero-buttons">
-    <a href="#projects" class="hero-btn">View My Projects</a>
-
-    <a href="#contact" class="hero-btn">Contact Me</a>
-</div>
-
-</section>
-
-<footer class="footer">
-    <h3>Aoun's Dream Website</h3>
-    <p>Created with passion by Aoun</p>
-    <p>© 2026 All Rights Reserved</p>
+<footer>
+    © 2026 My Dream Website. All Rights Reserved.
 </footer>
+
+<script>
+function toggleTheme() {
+    document.body.classList.toggle("light-mode");
+}
+</script>
+<script>
+function updateClock() {
+    const now = new Date();
+
+    document.getElementById("digitalClock").textContent =
+        now.toLocaleTimeString();
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+</script>
+<div id="welcomePopup" class="popup">
+    <div class="popup-content">
+        <h2>Welcome To My Dream Website!</h2>
+        <p>Thank you for visiting my website.</p>
+        <button onclick="closePopup()">Explore Website</button>
+    </div>
+</div>
+
+<script>
+function closePopup() {
+    document.getElementById("welcomePopup").style.display = "none";
+}
+</script>
+<button id="topButton" onclick="goToTop()">↑</button>
+
+<script>
+window.onscroll = function() {
+    const btn = document.getElementById("topButton");
+
+    if (window.scrollY > 300) {
+        btn.style.display = "block";
+    } else {
+        btn.style.display = "none";
+    }
+};
+
+function goToTop() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+</script>
+<script>
+document.querySelectorAll(".counter").forEach(counter => {
+    const target = Number(counter.dataset.target);
+    let count = 0;
+
+    const timer = setInterval(() => {
+        count++;
+        counter.textContent = count;
+
+        if (count >= target) {
+            clearInterval(timer);
+        }
+    }, 30);
+});
+</script>
 </body>
 </html>
